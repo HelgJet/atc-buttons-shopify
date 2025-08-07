@@ -25,8 +25,8 @@ A functional "Add to Cart" button for Shopify themes that automatically adds but
 
 ```liquid
 <!-- In head or before closing body tag -->
-<link rel="stylesheet" href="{{ 'atc-button.css' | asset_url }}">
-<script src="{{ 'atc-button.js' | asset_url }}" defer></script>
+<link rel="stylesheet" href="{{ 'atc-buttons.css' | asset_url }}">
+<script src="{{ 'atc-buttons.js' | asset_url }}" defer></script>
 ```
 
 **Note:** The button is fully compatible with `product-form.js` and uses the same API and event system.
