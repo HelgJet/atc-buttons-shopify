@@ -1,0 +1,337 @@
+/**
+ * Add to Cart Button Styles для Shopify
+
+ */
+
+/* ============================================================================
+   CSS VARIABLES
+   ============================================================================ */
+
+:root {
+  /* Colors */
+  --atc-color-primary: #000;
+  --atc-color-primary-hover: #333;
+  --atc-color-success: #10b981;
+  --atc-color-success-hover: #059669;
+  --atc-color-error: #ef4444;
+  --atc-color-error-hover: #dc2626;
+  --atc-color-loading: #6b7280;
+  --atc-color-unavailable: #f3f4f6;
+  --atc-color-unavailable-text: #6b7280;
+  --atc-color-unavailable-border: #d1d5db;
+  --atc-color-white: #fff;
+
+  /* Sizes */
+  --atc-button-padding: 12px 24px;
+  --atc-button-min-height: 44px;
+  --atc-button-min-width: 120px;
+  --atc-button-border-radius: 8px;
+  --atc-button-border-width: 2px;
+  --atc-button-font-size: 14px;
+  --atc-button-font-weight: 600;
+
+  /* Animations */
+  --atc-transition-duration: 0.2s;
+  --atc-transition-timing: ease-in-out;
+
+  /* Shadows */
+  --atc-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.15);
+  --atc-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+  /* Focus */
+  --atc-focus-outline: 2px solid #3b82f6;
+  --atc-focus-offset: 2px;
+}
+
+/* ============================================================================
+   BASE BUTTON STYLES
+   ============================================================================ */
+
+.atc-button {
+  /* Layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  /* Sizes */
+  padding: var(--atc-button-padding);
+  min-height: var(--atc-button-min-height);
+  min-width: var(--atc-button-min-width);
+
+  /* Typography */
+  font-size: var(--atc-button-font-size);
+  font-weight: var(--atc-button-font-weight);
+  text-decoration: none;
+
+  /* Visual effects */
+  border: var(--atc-button-border-width) solid transparent;
+  border-radius: var(--atc-button-border-radius);
+  cursor: pointer;
+
+  /* Animations */
+  transition: all var(--atc-transition-duration) var(--atc-transition-timing);
+
+  /* Reset styles */
+  background: none;
+  outline: none;
+}
+
+/* ============================================================================
+   BUTTON STATES
+   ============================================================================ */
+
+/* Available button */
+.atc-button--available {
+  background-color: var(--atc-color-primary);
+  color: var(--atc-color-white);
+  border-color: var(--atc-color-primary);
+}
+
+.atc-button--available:hover:not(:disabled) {
+  background-color: var(--atc-color-primary-hover);
+  border-color: var(--atc-color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--atc-shadow-medium);
+}
+
+.atc-button--available:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--atc-shadow-light);
+}
+
+/* Success button */
+.atc-button--success {
+  background-color: var(--atc-color-success);
+  color: var(--atc-color-white);
+  border-color: var(--atc-color-success);
+  animation: successPulse 0.6s ease-out;
+}
+
+.atc-button--success:hover {
+  background-color: var(--atc-color-success-hover);
+  border-color: var(--atc-color-success-hover);
+}
+
+/* Error button */
+.atc-button--error {
+  background-color: var(--atc-color-error);
+  color: var(--atc-color-white);
+  border-color: var(--atc-color-error);
+  animation: errorShake 0.5s ease-in-out;
+}
+
+.atc-button--error:hover {
+  background-color: var(--atc-color-error-hover);
+  border-color: var(--atc-color-error-hover);
+}
+
+/* Loading button */
+.atc-button--loading {
+  background-color: var(--atc-color-loading);
+  color: var(--atc-color-white);
+  border-color: var(--atc-color-loading);
+  cursor: wait;
+}
+
+.atc-button--loading:hover {
+  background-color: var(--atc-color-loading);
+  border-color: var(--atc-color-loading);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Unavailable button */
+.atc-button--unavailable {
+  background-color: var(--atc-color-unavailable);
+  color: var(--atc-color-unavailable-text);
+  border-color: var(--atc-color-unavailable-border);
+  cursor: not-allowed;
+}
+
+.atc-button--unavailable:hover {
+  background-color: var(--atc-color-unavailable);
+  color: var(--atc-color-unavailable-text);
+  border-color: var(--atc-color-unavailable-border);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================================================
+   LOADING SPINNER
+   ============================================================================ */
+
+.loading__spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+}
+
+.loading__spinner.hidden {
+  display: none;
+}
+
+.loading__spinner .spinner {
+  width: 16px;
+  height: 16px;
+  animation: spin 1s linear infinite;
+}
+
+.loading__spinner .path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  animation: dash 1.5s ease-in-out infinite;
+}
+
+/* ============================================================================
+   INTERACTIVE STATES
+   ============================================================================ */
+
+/* Disabled button */
+.atc-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Focus states for accessibility */
+.atc-button:focus {
+  outline: var(--atc-focus-outline);
+  outline-offset: var(--atc-focus-offset);
+}
+
+.atc-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+/* Success pulse animation */
+@keyframes successPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Error shake animation */
+@keyframes errorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* Spinner rotation */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Spinner dash animation */
+@keyframes dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .atc-button {
+    padding: 10px 20px;
+    font-size: 13px;
+    min-height: 40px;
+    min-width: 100px;
+  }
+
+  .loading__spinner .spinner {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY SUPPORT
+   ============================================================================ */
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .atc-button--available {
+    background-color: var(--atc-color-primary);
+    color: var(--atc-color-white);
+    border-color: var(--atc-color-primary);
+  }
+
+  .atc-button--success {
+    background-color: var(--atc-color-success-hover);
+    color: var(--atc-color-white);
+    border-color: var(--atc-color-success-hover);
+  }
+
+  .atc-button--error {
+    background-color: var(--atc-color-error-hover);
+    color: var(--atc-color-white);
+    border-color: var(--atc-color-error-hover);
+  }
+
+  .atc-button--loading {
+    background-color: #374151;
+    color: var(--atc-color-white);
+    border-color: #374151;
+  }
+
+  .atc-button--unavailable {
+    background-color: var(--atc-color-white);
+    color: var(--atc-color-primary);
+    border-color: var(--atc-color-primary);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .atc-button {
+    transition: none;
+  }
+
+  .atc-button--success,
+  .atc-button--error {
+    animation: none;
+  }
+
+  .loading__spinner .spinner,
+  .loading__spinner .path {
+    animation: none;
+  }
+}
